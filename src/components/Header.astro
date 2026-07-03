@@ -5,7 +5,8 @@ const enlaces = [
   { href: '/productos', label: 'Productos' },
   { href: '/contacto', label: 'Contacto' },
 ];
-const rutaActual = Astro.url.pathname;
+const normalizar = (ruta: string) => (ruta.length > 1 ? ruta.replace(/\/$/, '') : ruta);
+const rutaActual = normalizar(Astro.url.pathname);
 ---
 <header class="border-b border-borderlight bg-white sticky top-0 z-50">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
