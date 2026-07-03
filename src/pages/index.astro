@@ -1,7 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LineCard from '../components/LineCard.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { LINEAS } from '../data/lineas';
+import { NEGOCIO } from '../data/negocio';
 ---
-<BaseLayout title="Inicio" description="Agropecuaria Multiagro en San Gabriel, Carchi.">
-  <p class="max-w-6xl mx-auto px-4 py-16">Sitio en construcción.</p>
-</BaseLayout>
+<BaseLayout
+  title="Inicio"
+  description="Agropecuaria Multiagro: agroquímicos, fertilizantes, salud animal y semillas en San Gabriel, Carchi."
+>
+  <section class="relative">
+    <img
+      src="/images/fachada-local.png"
+      alt="Fachada del local de Agropecuaria Multiagro en San Gabriel"
+      class="w-full h-[360px] object-cover"
+    />
+    <div class="absolute inset-0 bg-primary-dark/60 flex items-center">
+      <div class="max-w-6xl mx-auto px-4 text-white">
+        <h1 class="font-heading font-bold text-3xl md:text-4xl mb-3">{NEGOCIO.nombre}</h1>
+        <p class="text-lg max-w-xl mb-6">
+          Insumos agropecuarios de confianza en San Gabriel, Carchi: agroquímicos, fertilizantes,
+          salud animal y semillas.
+        </p>
+        <WhatsAppButton />
+      </div>
+    </div>
+  </section>
 
+  <section class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex items-center gap-2 mb-8">
+      <span class="text-accent font-heading font-semibold">
+        {NEGOCIO.calificacionGoogle.valor.toFixed(1)}★
+      </span>
+      <span class="text-sm text-slate-600">
+        ({NEGOCIO.calificacionGoogle.resenas} reseñas en Google)
+      </span>
+    </div>
+    <h2 class="font-heading font-bold text-2xl mb-6">Nuestras líneas de producto</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {LINEAS.map((linea) => <LineCard {...linea} />)}
+    </div>
+  </section>
+
+  <section class="bg-cream py-14">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="font-heading font-bold text-2xl mb-3">¿Necesitas asesoría o una cotización?</h2>
+      <p class="text-slate-600 mb-6 max-w-xl mx-auto">
+        Escríbenos por WhatsApp y te ayudamos a encontrar el producto adecuado para tu cultivo o
+        tu ganado.
+      </p>
+      <WhatsAppButton />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  descripcion: string;
+}
+const { id, label, descripcion } = Astro.props;
+---
+<a
+  href={`/productos#${id}`}
+  class="block rounded-2xl border border-borderlight bg-white p-6 hover:shadow-lg hover:border-primary-light transition-all duration-200 cursor-pointer"
+>
+  <h3 class="font-heading font-semibold text-lg text-primary-dark mb-2">{label}</h3>
+  <p class="text-sm text-slate-600">{descripcion}</p>
+</a>
