@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { NEGOCIO } from '../data/negocio';
+---
+<BaseLayout
+  title="Contacto"
+  description="Contacta a Agropecuaria Multiagro en San Gabriel, Carchi: dirección, teléfono, WhatsApp y horario."
+>
+  <section class="max-w-6xl mx-auto px-4 py-14 grid gap-10 lg:grid-cols-2">
+    <div>
+      <h1 class="font-heading font-bold text-3xl mb-6">Contacto</h1>
+
+      <div class="space-y-4 mb-8">
+        <div>
+          <p class="font-heading font-semibold text-primary-dark">Dirección</p>
+          <p class="text-slate-700">{NEGOCIO.direccion}</p>
+          <p class="text-slate-700">{NEGOCIO.ciudad}, {NEGOCIO.provincia}, Ecuador</p>
+          <a
+            href={NEGOCIO.googleMapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary text-sm underline cursor-pointer"
+          >
+            Cómo llegar en Google Maps
+          </a>
+        </div>
+
+        <div>
+          <p class="font-heading font-semibold text-primary-dark">Teléfono</p>
+          <p class="text-slate-700">{NEGOCIO.telefonoFijo}</p>
+        </div>
+
+        <div>
+          <p class="font-heading font-semibold text-primary-dark">Horario de atención</p>
+          <ul class="text-slate-700 text-sm space-y-1 mt-1">
+            {NEGOCIO.horario.map((h) => (
+              <li class="flex justify-between max-w-xs">
+                <span>{h.dia}</span>
+                <span>{h.horas}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <WhatsAppButton label={`Escribir a ${NEGOCIO.whatsappDisplay}`} />
+    </div>
+
+    <div class="rounded-2xl overflow-hidden border border-borderlight h-[360px] lg:h-auto">
+      <iframe
+        src={NEGOCIO.googleMapsEmbedUrl}
+        class="w-full h-full"
+        style="border:0;"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title={`Ubicación de ${NEGOCIO.nombre} en el mapa`}
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>
