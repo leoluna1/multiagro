@@ -1,0 +1,71 @@
+---
+import ProductCard from './ProductCard.astro';
+import type { LineaConProductos } from '../lib/productos';
+
+interface Props {
+  lineas: LineaConProductos[];
+}
+const { lineas } = Astro.props;
+---
+<div>
+  <div role="tablist" class="flex gap-2 overflow-x-auto pb-2 mb-8" aria-label="Líneas de producto">
+    {lineas.map((linea, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${linea.id}`}
+        aria-controls={`panel-${linea.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        data-tab-button={linea.id}
+        class={`tab-button px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+          i === 0 ? 'bg-primary text-white' : 'bg-cream text-primary-dark hover:bg-borderlight'
+        }`}
+      >
+        {linea.label}
+      </button>
+    ))}
+  </div>
+
+  {lineas.map((linea, i) => (
+    <div
+      id={`panel-${linea.id}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${linea.id}`}
+      data-tab-panel={linea.id}
+      class="tab-panel"
+      hidden={i !== 0}
+    >
+      {linea.productos.length > 0 ? (
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {linea.productos.map((producto) => <ProductCard {...producto} />)}
+        </div>
+      ) : (
+        <p class="text-slate-600">Próximamente agregaremos productos a esta línea.</p>
+      )}
+    </div>
+  ))}
+</div>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-tab-button]');
+  const paneles = document.querySelectorAll<HTMLDivElement>('[data-tab-panel]');
+
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const idLinea = boton.dataset.tabButton;
+
+      botones.forEach((b) => {
+        const activo = b.dataset.tabButton === idLinea;
+        b.setAttribute('aria-selected', activo ? 'true' : 'false');
+        b.classList.toggle('bg-primary', activo);
+        b.classList.toggle('text-white', activo);
+        b.classList.toggle('bg-cream', !activo);
+        b.classList.toggle('text-primary-dark', !activo);
+      });
+
+      paneles.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== idLinea;
+      });
+    });
+  });
+</script>

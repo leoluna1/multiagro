@@ -1,0 +1,15 @@
+---
+interface Props {
+  nombre: string;
+  imagen: string;
+  descripcion: string;
+}
+const { nombre, imagen, descripcion } = Astro.props;
+---
+<div class="rounded-2xl border border-borderlight bg-white overflow-hidden">
+  <img src={imagen} alt={nombre} class="w-full h-40 object-cover" loading="lazy" />
+  <div class="p-4">
+    <h3 class="font-heading font-semibold text-primary-dark mb-1">{nombre}</h3>
+    <p class="text-sm text-slate-600">{descripcion}</p>
+  </div>
+</div>
