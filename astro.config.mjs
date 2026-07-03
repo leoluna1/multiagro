@@ -3,5 +3,5 @@ import tailwind from '@astrojs/tailwind';
 
 export default defineConfig({
   site: 'https://agropecuariamultiagro.com',
-  integrations: [tailwind()],
+  integrations: [tailwind({ applyBaseStyles: false })],
 });
