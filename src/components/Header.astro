@@ -1,0 +1,30 @@
+---
+const enlaces = [
+  { href: '/', label: 'Inicio' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/productos', label: 'Productos' },
+  { href: '/contacto', label: 'Contacto' },
+];
+const rutaActual = Astro.url.pathname;
+---
+<header class="border-b border-borderlight bg-white sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="/" class="font-heading font-bold text-xl cursor-pointer">
+      <span class="text-primary-dark">Multi</span><span class="text-primary">Agro</span>
+    </a>
+    <nav class="flex items-center gap-1 overflow-x-auto">
+      {enlaces.map((enlace) => (
+        <a
+          href={enlace.href}
+          class={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+            rutaActual === enlace.href
+              ? 'bg-primary text-white'
+              : 'text-primary-dark hover:bg-cream'
+          }`}
+        >
+          {enlace.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

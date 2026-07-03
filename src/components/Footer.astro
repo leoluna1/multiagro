@@ -1,0 +1,29 @@
+---
+import { NEGOCIO } from '../data/negocio';
+const anioActual = new Date().getFullYear();
+---
+<footer class="bg-primary-dark text-white mt-16">
+  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
+    <div>
+      <p class="font-heading font-bold text-lg mb-2">{NEGOCIO.nombre}</p>
+      <p class="text-sm text-white/80">{NEGOCIO.direccion}</p>
+      <p class="text-sm text-white/80">{NEGOCIO.ciudad}, {NEGOCIO.provincia}, Ecuador</p>
+    </div>
+    <div>
+      <p class="font-heading font-medium mb-2">Contacto</p>
+      <p class="text-sm text-white/80">Tel: {NEGOCIO.telefonoFijo}</p>
+      <p class="text-sm text-white/80">WhatsApp: {NEGOCIO.whatsappDisplay}</p>
+    </div>
+    <div>
+      <p class="font-heading font-medium mb-2">Horario</p>
+      <ul class="text-sm text-white/80 space-y-1">
+        {NEGOCIO.horario.map((h) => (
+          <li>{h.dia}: {h.horas}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 text-center text-xs text-white/60 py-4">
+    © {anioActual} {NEGOCIO.nombre}. Todos los derechos reservados.
+  </div>
+</footer>
