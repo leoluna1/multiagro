@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply font-body text-slate-700 bg-white;
+}
+
+h1, h2, h3, h4 {
+  @apply font-heading text-primary-dark;
+}
+
+a {
+  @apply cursor-pointer;
+}
