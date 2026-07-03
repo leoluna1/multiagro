@@ -50,22 +50,30 @@ const { lineas } = Astro.props;
   const botones = document.querySelectorAll<HTMLButtonElement>('[data-tab-button]');
   const paneles = document.querySelectorAll<HTMLDivElement>('[data-tab-panel]');
 
+  function activarTab(idLinea: string) {
+    botones.forEach((b) => {
+      const activo = b.dataset.tabButton === idLinea;
+      b.setAttribute('aria-selected', activo ? 'true' : 'false');
+      b.classList.toggle('bg-primary', activo);
+      b.classList.toggle('text-white', activo);
+      b.classList.toggle('bg-cream', !activo);
+      b.classList.toggle('text-primary-dark', !activo);
+    });
+
+    paneles.forEach((panel) => {
+      panel.hidden = panel.dataset.tabPanel !== idLinea;
+    });
+  }
+
   botones.forEach((boton) => {
     boton.addEventListener('click', () => {
       const idLinea = boton.dataset.tabButton;
-
-      botones.forEach((b) => {
-        const activo = b.dataset.tabButton === idLinea;
-        b.setAttribute('aria-selected', activo ? 'true' : 'false');
-        b.classList.toggle('bg-primary', activo);
-        b.classList.toggle('text-white', activo);
-        b.classList.toggle('bg-cream', !activo);
-        b.classList.toggle('text-primary-dark', !activo);
-      });
-
-      paneles.forEach((panel) => {
-        panel.hidden = panel.dataset.tabPanel !== idLinea;
-      });
+      if (idLinea) activarTab(idLinea);
     });
   });
+
+  const idLineaInicial = location.hash.replace(/^#/, '');
+  if (idLineaInicial && Array.from(botones).some((b) => b.dataset.tabButton === idLineaInicial)) {
+    activarTab(idLineaInicial);
+  }
 </script>
