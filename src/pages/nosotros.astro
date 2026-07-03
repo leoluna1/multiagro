@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { NEGOCIO } from '../data/negocio';
+---
+<BaseLayout
+  title="Nosotros"
+  description="Conoce a Agropecuaria Multiagro, distribuidor de insumos agropecuarios en San Gabriel, Carchi."
+>
+  <section class="max-w-4xl mx-auto px-4 py-14">
+    <h1 class="font-heading font-bold text-3xl mb-6">Nosotros</h1>
+
+    <p class="text-slate-700 mb-4">
+      {NEGOCIO.nombre} es un almacén agropecuario ubicado en {NEGOCIO.ciudad}, provincia de{' '}
+      {NEGOCIO.provincia}, dedicado a proveer a agricultores y ganaderos de la zona con productos
+      confiables para el cuidado de sus cultivos y animales.
+    </p>
+
+    <p class="text-slate-700 mb-4">
+      Atendemos tanto a productores individuales como a distribuidores, ofreciendo cuatro líneas
+      de producto: agroquímicos, fertilizantes y nutrición vegetal, salud animal, y semillas e
+      insumos agrícolas.
+    </p>
+
+    <div class="grid gap-6 sm:grid-cols-2 mt-10">
+      <div class="rounded-2xl bg-cream p-6">
+        <h2 class="font-heading font-semibold text-lg mb-2">Misión</h2>
+        <p class="text-sm text-slate-700">
+          Proveer insumos agropecuarios de calidad y asesoría cercana a los productores de San
+          Gabriel y la región, contribuyendo a la productividad de sus cultivos y ganado.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-cream p-6">
+        <h2 class="font-heading font-semibold text-lg mb-2">Visión</h2>
+        <p class="text-sm text-slate-700">
+          Ser el almacén agropecuario de referencia en la provincia del Carchi por la confianza y
+          calidad de nuestra atención.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <WhatsAppButton label="Conversemos por WhatsApp" />
+    </div>
+  </section>
+</BaseLayout>
