@@ -3,14 +3,22 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 body {
-  @apply font-body text-slate-700 bg-white;
+  @apply font-body text-slate-700 bg-cream;
 }
 
 h1, h2, h3, h4 {
-  @apply font-heading text-primary-dark;
+  @apply font-heading text-ink;
 }
 
 a {
   @apply cursor-pointer;
+}
+
+::selection {
+  @apply bg-accent text-ink;
 }

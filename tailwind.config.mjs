@@ -5,13 +5,16 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#15803D',
-          light: '#22C55E',
-          dark: '#14532D',
+          DEFAULT: '#18794E',
+          light: '#34D399',
+          dark: '#0B3D2E',
         },
-        accent: '#A16207',
-        cream: '#F0FDF4',
-        borderlight: '#BBF7D0',
+        accent: '#C9972B',
+        cream: '#F7F8F2',
+        borderlight: '#D6E7D9',
+        ink: '#10241C',
+        field: '#DDEEDB',
+        clay: '#A35F2A',
       },
       fontFamily: {
         heading: ['Lexend', 'sans-serif'],

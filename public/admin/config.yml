@@ -1,0 +1,81 @@
+backend:
+  name: git-gateway
+  branch: master
+
+local_backend: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+site_url: https://agropecuariamultiagro.com
+display_url: https://agropecuariamultiagro.com
+locale: es
+
+media_folder: public/images/productos/reales
+public_folder: /images/productos/reales
+
+collections:
+  - name: productos
+    label: Productos
+    label_singular: Producto
+    description: Productos visibles en la página de catálogo.
+    folder: src/content/productos
+    create: true
+    delete: true
+    extension: yaml
+    format: yaml
+    identifier_field: nombre
+    slug: "{{fields.nombre}}"
+    summary: "{{nombre}} · {{linea}}"
+    sortable_fields:
+      - nombre
+      - linea
+      - destacado
+    view_groups:
+      - label: Línea
+        field: linea
+    fields:
+      - label: Nombre
+        name: nombre
+        widget: string
+      - label: Línea
+        name: linea
+        widget: select
+        options:
+          - label: Agroquímicos
+            value: agroquimicos
+          - label: Fertilizantes y Nutrición Vegetal
+            value: fertilizantes
+          - label: Salud Animal
+            value: salud-animal
+          - label: Semillas e Insumos
+            value: semillas
+      - label: Foto del producto
+        name: imagen
+        widget: image
+        choose_url: false
+      - label: Descripción corta
+        name: descripcion
+        widget: text
+        hint: Texto breve para la tarjeta del catálogo.
+      - label: Marca
+        name: marca
+        widget: string
+        required: false
+      - label: Presentación
+        name: presentacion
+        widget: string
+        required: false
+        hint: "Ejemplo: 1 litro, 500 ml, 25 kg."
+      - label: Uso
+        name: uso
+        widget: string
+        required: false
+        hint: "Ejemplo: papa, pastos, ganado, cultivo general."
+      - label: Destacado
+        name: destacado
+        widget: boolean
+        required: false
+        default: false

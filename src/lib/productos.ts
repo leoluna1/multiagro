@@ -5,6 +5,10 @@ export interface ProductoData {
   linea: Linea['id'];
   imagen: string;
   descripcion: string;
+  marca?: string;
+  presentacion?: string;
+  uso?: string;
+  destacado?: boolean;
 }
 
 export interface LineaConProductos extends Linea {

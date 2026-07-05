@@ -7,6 +7,10 @@ const productos = defineCollection({
     linea: z.enum(['agroquimicos', 'fertilizantes', 'salud-animal', 'semillas']),
     imagen: z.string(),
     descripcion: z.string(),
+    marca: z.string().optional(),
+    presentacion: z.string().optional(),
+    uso: z.string().optional(),
+    destacado: z.boolean().optional(),
   }),
 });
 

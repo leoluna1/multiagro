@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Producto agroquimico</title>
+  <desc id="desc">Ilustracion de envases para productos agroquimicos</desc>
+  <rect width="640" height="360" fill="#ECFDF5"/>
+  <path d="M0 260c80-34 160-34 240 0s160 34 240 0 120-34 160-20v120H0z" fill="#BBF7D0"/>
+  <rect x="180" y="92" width="92" height="164" rx="14" fill="#15803D"/>
+  <rect x="198" y="70" width="56" height="34" rx="8" fill="#14532D"/>
+  <rect x="194" y="138" width="64" height="72" rx="8" fill="#F0FDF4"/>
+  <rect x="320" y="76" width="112" height="180" rx="18" fill="#22C55E"/>
+  <rect x="344" y="52" width="64" height="34" rx="8" fill="#15803D"/>
+  <rect x="342" y="132" width="68" height="76" rx="8" fill="#F0FDF4"/>
+  <path d="M388 154c24 8 36 28 36 52-27-6-44-24-50-52 5-2 9-2 14 0z" fill="#A16207"/>
+  <path d="M380 157c-17 15-22 35-14 60 22-12 34-31 31-56-6-4-11-5-17-4z" fill="#15803D"/>
+  <text x="320" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#14532D">Agroquimicos</text>
+</svg>

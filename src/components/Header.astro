@@ -8,19 +8,30 @@ const enlaces = [
 const normalizar = (ruta: string) => (ruta.length > 1 ? ruta.replace(/\/$/, '') : ruta);
 const rutaActual = normalizar(Astro.url.pathname);
 ---
-<header class="border-b border-borderlight bg-white sticky top-0 z-50">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-    <a href="/" class="font-heading font-bold text-xl cursor-pointer">
-      <span class="text-primary-dark">Multi</span><span class="text-primary">Agro</span>
+<header class="sticky top-0 z-50 border-b border-borderlight bg-cream/95 backdrop-blur">
+  <div class="hidden bg-ink text-white md:block">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 text-xs">
+      <span>San Gabriel, Carchi</span>
+      <span>WhatsApp 099 643 3530 · Atención todos los días</span>
+    </div>
+  </div>
+  <div class="mx-auto flex max-w-6xl flex-col items-start gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <a href="/" class="group flex shrink-0 items-center gap-3 font-heading font-bold text-xl cursor-pointer">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-sm text-accent transition-transform duration-150 group-active:scale-[0.97]">
+        MA
+      </span>
+      <span>
+        <span class="text-ink">Multi</span><span class="text-primary">Agro</span>
+      </span>
     </a>
-    <nav class="flex items-center gap-1 overflow-x-auto">
+    <nav class="flex w-full items-center gap-2 overflow-x-auto sm:w-auto" aria-label="Navegación principal">
       {enlaces.map((enlace) => (
         <a
           href={enlace.href}
-          class={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+          class={`rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             rutaActual === enlace.href
-              ? 'bg-primary text-white'
-              : 'text-primary-dark hover:bg-cream'
+              ? 'bg-ink text-white'
+              : 'text-ink/75 hover:bg-white hover:text-ink'
           }`}
         >
           {enlace.label}

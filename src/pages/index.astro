@@ -4,48 +4,155 @@ import LineCard from '../components/LineCard.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { LINEAS } from '../data/lineas';
 import { NEGOCIO } from '../data/negocio';
+
+const beneficios = [
+  {
+    titulo: 'Asesoría directa',
+    descripcion: 'Te orientamos según el cultivo, el animal o la necesidad productiva.',
+  },
+  {
+    titulo: 'Líneas agropecuarias completas',
+    descripcion: 'Agroquímicos, fertilizantes, salud animal y semillas en un solo lugar.',
+  },
+  {
+    titulo: 'Atención todos los días',
+    descripcion: 'Horario extendido para agricultores y ganaderos de la zona.',
+  },
+];
 ---
 <BaseLayout
   title="Inicio"
   description="Agropecuaria Multiagro: agroquímicos, fertilizantes, salud animal y semillas en San Gabriel, Carchi."
 >
-  <section class="relative">
+  <section class="relative bg-ink">
     <img
-      src="/images/fachada-local.png"
+      src="/images/fachada-local.jpg"
       alt="Fachada del local de Agropecuaria Multiagro en San Gabriel"
-      class="w-full h-[360px] object-cover"
+      width="1058"
+      height="586"
+      fetchpriority="high"
+      decoding="async"
+      class="h-[560px] w-full object-cover opacity-40 md:h-[620px]"
     />
-    <div class="absolute inset-0 bg-primary-dark/75 flex items-center">
-      <div class="max-w-6xl mx-auto px-4 text-white">
-        <h1 class="font-heading font-bold text-3xl md:text-4xl mb-3">{NEGOCIO.nombre}</h1>
-        <p class="text-lg max-w-xl mb-6">
-          Insumos agropecuarios de confianza en San Gabriel, Carchi: agroquímicos, fertilizantes,
-          salud animal y semillas.
-        </p>
-        <WhatsAppButton />
+    <div class="absolute inset-0 flex items-center">
+      <div class="mx-auto w-full max-w-6xl px-4 text-white">
+        <div class="max-w-3xl border-l-4 border-accent pl-5 md:pl-8">
+          <p class="mb-4 font-heading text-sm font-bold uppercase tracking-[0.18em] text-accent">
+            San Gabriel, Carchi
+          </p>
+          <h1 class="mb-5 font-heading text-4xl font-bold leading-tight text-white md:text-6xl">
+            Agropecuaria para producir con confianza.
+          </h1>
+          <p class="max-w-2xl text-lg leading-8 text-white/85 md:text-xl">
+            {NEGOCIO.nombre} conecta agricultores, ganaderos y distribuidores con insumos,
+            nutrición vegetal, salud animal y semillas.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <WhatsAppButton class="sm:w-auto" />
+          <a
+            href="/productos"
+            class="inline-flex items-center justify-center rounded-lg border border-white/40 px-5 py-3 font-heading font-bold text-white hover:border-white hover:bg-white hover:text-ink active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150"
+          >
+            Ver productos
+          </a>
+        </div>
+        <div class="mt-8 hidden max-w-2xl gap-3 text-sm text-white/80 sm:grid sm:grid-cols-2">
+          <span class="border-t border-white/20 pt-3">
+            5.0★ en Google Maps
+          </span>
+          <span class="border-t border-white/20 pt-3">
+            Atención todos los días
+          </span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 py-14">
-    <div class="flex items-center gap-2 mb-8">
-      <span class="text-accent font-heading font-semibold">
-        {NEGOCIO.calificacionGoogle.valor.toFixed(1)}★
-      </span>
-      <span class="text-sm text-slate-600">
-        ({NEGOCIO.calificacionGoogle.resenas} reseñas en Google)
-      </span>
+  <section class="bg-white py-16">
+    <div class="max-w-6xl mx-auto px-4">
+    <div class="mb-10 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <div class="max-w-2xl">
+        <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-clay">
+          Catálogo institucional
+        </p>
+        <h2 class="font-heading font-bold text-3xl mb-3">Cuatro líneas para el trabajo del campo</h2>
+        <p class="leading-7 text-slate-600">
+          Atendemos a agricultores, ganaderos y distribuidores con productos para protección,
+          nutrición y producción agropecuaria.
+        </p>
+      </div>
+      <div class="rounded-lg bg-ink p-6 text-white">
+        <p class="text-sm font-bold text-accent">Confianza local</p>
+        <p class="mt-2 text-3xl font-heading font-bold text-white">
+          {NEGOCIO.calificacionGoogle.valor.toFixed(1)}★
+        </p>
+        <p class="text-sm text-white/70">
+          {NEGOCIO.calificacionGoogle.resenas} reseñas en Google Maps
+        </p>
+      </div>
     </div>
-    <h2 class="font-heading font-bold text-2xl mb-6">Nuestras líneas de producto</h2>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {LINEAS.map((linea) => <LineCard {...linea} />)}
     </div>
+    </div>
   </section>
 
-  <section class="bg-cream py-14">
+  <section class="border-y border-borderlight bg-field py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-2xl mb-10">
+        <h2 class="font-heading font-bold text-3xl mb-3">Por qué elegirnos</h2>
+        <p class="leading-7 text-slate-700">
+          Un punto de atención cercano para productores de San Gabriel y la provincia del Carchi.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        {beneficios.map((beneficio, index) => (
+          <div class="rounded-lg bg-cream p-6 border border-white">
+            <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-ink text-accent font-heading font-bold">
+              {index + 1}
+            </div>
+            <h3 class="font-heading font-semibold text-ink mb-2">{beneficio.titulo}</h3>
+            <p class="text-sm leading-6 text-slate-700">{beneficio.descripcion}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream py-16">
+    <div class="max-w-6xl mx-auto px-4">
+    <div class="grid gap-6 rounded-lg bg-white p-6 shadow-sm shadow-ink/5 md:grid-cols-3 md:p-8">
+      <div class="border-l-2 border-accent pl-4">
+        <p class="font-heading font-semibold text-ink mb-1">Ubicación</p>
+        <p class="text-sm text-slate-600">{NEGOCIO.ciudad}, {NEGOCIO.provincia}</p>
+        <a
+          href={NEGOCIO.googleMapsLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-block text-sm font-bold text-clay underline"
+        >
+          Cómo llegar
+        </a>
+      </div>
+      <div class="border-l-2 border-accent pl-4">
+        <p class="font-heading font-semibold text-ink mb-1">Horario</p>
+        <p class="text-sm text-slate-600">Lunes a viernes: 6:30 a. m. - 7:30 p. m.</p>
+        <p class="text-sm text-slate-600">Sábado y domingo: atención disponible</p>
+      </div>
+      <div class="border-l-2 border-accent pl-4">
+        <p class="font-heading font-semibold text-ink mb-1">Contacto rápido</p>
+        <p class="text-sm text-slate-600 mb-3">WhatsApp: {NEGOCIO.whatsappDisplay}</p>
+        <WhatsAppButton label="Cotizar ahora" class="px-4 py-2 text-sm hover:bg-ink hover:text-white" />
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="bg-ink py-16 text-white">
     <div class="max-w-6xl mx-auto px-4 text-center">
-      <h2 class="font-heading font-bold text-2xl mb-3">¿Necesitas asesoría o una cotización?</h2>
-      <p class="text-slate-600 mb-6 max-w-xl mx-auto">
+      <h2 class="font-heading font-bold text-3xl text-white mb-3">¿Necesitas asesoría o una cotización?</h2>
+      <p class="text-white/70 mb-6 max-w-xl mx-auto">
         Escríbenos por WhatsApp y te ayudamos a encontrar el producto adecuado para tu cultivo o
         tu ganado.
       </p>

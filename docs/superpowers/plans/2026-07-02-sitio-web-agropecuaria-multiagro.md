@@ -18,7 +18,7 @@
   - Sábado: 7:00 a. m. – 7:00 p. m.
   - Domingo: 8:30 a. m. – 6:30 p. m.
 - Logo: no existe archivo aislado del logo (solo aparece en fotos del local). Se usa un wordmark tipográfico ("Multi" + "Agro" en los colores de marca) hasta que el cliente entregue el archivo de logo oficial — reemplazable en un solo lugar (`Header.astro`, `Footer.astro`).
-- Foto real del local ya copiada al proyecto: `public/images/fachada-local.png`
+- Foto real del local ya copiada al proyecto: `public/images/fachada-local.jpg`
 - Productos: el cliente aún no entregó catálogo real con fotos. Se siembran 2 productos de ejemplo por línea (8 en total) con nombres genéricos representativos y una imagen placeholder (`public/images/productos/placeholder.svg`) que dice "Foto próximamente". Este contenido está pensado para ser reemplazado por el catálogo real antes del lanzamiento — la Content Collection ya soporta agregar/editar productos solo con archivos, sin tocar código.
 
 **Sistema de diseño (definido con `ui-ux-pro-max`, dominio `web-interface`, stack Astro/Tailwind):**
@@ -75,7 +75,7 @@ multiagro/
 ├── public/
 │   ├── favicon.svg
 │   └── images/
-│       ├── fachada-local.png   (ya copiada)
+│       ├── fachada-local.jpg   (ya copiada)
 │       └── productos/
 │           └── placeholder.svg
 └── tests/
@@ -805,7 +805,7 @@ import { NEGOCIO } from '../data/negocio';
 >
   <section class="relative">
     <img
-      src="/images/fachada-local.png"
+      src="/images/fachada-local.jpg"
       alt="Fachada del local de Agropecuaria Multiagro en San Gabriel"
       class="w-full h-[360px] object-cover"
     />

@@ -5,11 +5,19 @@ interface Props {
   descripcion: string;
 }
 const { id, label, descripcion } = Astro.props;
+const indices = {
+  agroquimicos: '01',
+  fertilizantes: '02',
+  'salud-animal': '03',
+  semillas: '04',
+};
 ---
 <a
   href={`/productos#${id}`}
-  class="block rounded-2xl border border-borderlight bg-white p-6 hover:shadow-lg hover:border-primary-light transition-all duration-200 cursor-pointer"
+  class="group block h-full rounded-lg border border-borderlight bg-white p-6 transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-ink/5 active:scale-[0.99]"
 >
-  <h3 class="font-heading font-semibold text-lg text-primary-dark mb-2">{label}</h3>
-  <p class="text-sm text-slate-600">{descripcion}</p>
+  <span class="mb-6 block text-xs font-bold tracking-widest text-clay">{indices[id]}</span>
+  <h3 class="font-heading font-semibold text-xl text-ink mb-3">{label}</h3>
+  <p class="text-sm leading-6 text-slate-600">{descripcion}</p>
+  <span class="mt-6 inline-flex text-sm font-bold text-primary group-hover:text-clay">Ver línea</span>
 </a>

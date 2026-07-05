@@ -7,32 +7,40 @@ import { NEGOCIO } from '../data/negocio';
   title="Contacto"
   description="Contacta a Agropecuaria Multiagro en San Gabriel, Carchi: dirección, teléfono, WhatsApp y horario."
 >
-  <section class="max-w-6xl mx-auto px-4 py-14 grid gap-10 lg:grid-cols-2">
-    <div>
-      <h1 class="font-heading font-bold text-3xl mb-6">Contacto</h1>
+  <section class="bg-ink py-14 text-white">
+    <div class="mx-auto max-w-6xl px-4">
+      <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-accent">Contacto</p>
+      <h1 class="font-heading font-bold text-4xl text-white mb-3">Visítanos o escríbenos</h1>
+      <p class="max-w-2xl text-white/70">
+        Estamos en San Gabriel para atender consultas, cotizaciones y disponibilidad de productos.
+      </p>
+    </div>
+  </section>
+  <section class="max-w-6xl mx-auto px-4 py-14 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+    <div class="rounded-lg bg-white p-6 shadow-sm shadow-ink/5 md:p-8">
 
-      <div class="space-y-4 mb-8">
-        <div>
-          <p class="font-heading font-semibold text-primary-dark">Dirección</p>
+      <div class="space-y-6 mb-8">
+        <div class="border-l-2 border-accent pl-4">
+          <p class="font-heading font-semibold text-ink">Dirección</p>
           <p class="text-slate-700">{NEGOCIO.direccion}</p>
           <p class="text-slate-700">{NEGOCIO.ciudad}, {NEGOCIO.provincia}, Ecuador</p>
           <a
             href={NEGOCIO.googleMapsLink}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-primary text-sm underline cursor-pointer"
+            class="text-clay text-sm font-bold underline cursor-pointer"
           >
             Cómo llegar en Google Maps
           </a>
         </div>
 
-        <div>
-          <p class="font-heading font-semibold text-primary-dark">Teléfono</p>
+        <div class="border-l-2 border-accent pl-4">
+          <p class="font-heading font-semibold text-ink">Teléfono</p>
           <p class="text-slate-700">{NEGOCIO.telefonoFijo}</p>
         </div>
 
-        <div>
-          <p class="font-heading font-semibold text-primary-dark">Horario de atención</p>
+        <div class="border-l-2 border-accent pl-4">
+          <p class="font-heading font-semibold text-ink">Horario de atención</p>
           <ul class="text-slate-700 text-sm space-y-1 mt-1">
             {NEGOCIO.horario.map((h) => (
               <li class="flex justify-between max-w-xs">
@@ -44,10 +52,10 @@ import { NEGOCIO } from '../data/negocio';
         </div>
       </div>
 
-      <WhatsAppButton label={`Escribir a ${NEGOCIO.whatsappDisplay}`} />
+      <WhatsAppButton label={`Escribir a ${NEGOCIO.whatsappDisplay}`} class="hover:bg-ink hover:text-white" />
     </div>
 
-    <div class="rounded-2xl overflow-hidden border border-borderlight h-[360px] lg:h-auto">
+    <div class="rounded-lg overflow-hidden border border-borderlight bg-white h-[280px] sm:h-[420px] lg:h-auto shadow-sm shadow-ink/5">
       <iframe
         src={NEGOCIO.googleMapsEmbedUrl}
         class="w-full h-full"

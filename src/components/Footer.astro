@@ -2,28 +2,31 @@
 import { NEGOCIO } from '../data/negocio';
 const anioActual = new Date().getFullYear();
 ---
-<footer class="bg-primary-dark text-white mt-16">
-  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
+<footer class="bg-ink text-white mt-0">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
     <div>
-      <p class="font-heading font-bold text-lg mb-2">{NEGOCIO.nombre}</p>
-      <p class="text-sm text-white/80">{NEGOCIO.direccion}</p>
-      <p class="text-sm text-white/80">{NEGOCIO.ciudad}, {NEGOCIO.provincia}, Ecuador</p>
+      <p class="font-heading font-bold text-xl mb-3"><span class="text-white">Multi</span><span class="text-accent">Agro</span></p>
+      <p class="max-w-sm text-sm text-white/70">
+        Insumos agropecuarios, asesoría directa y atención local para productores de Carchi.
+      </p>
+      <p class="mt-4 text-sm text-white/70">{NEGOCIO.direccion}</p>
+      <p class="text-sm text-white/70">{NEGOCIO.ciudad}, {NEGOCIO.provincia}, Ecuador</p>
     </div>
     <div>
-      <p class="font-heading font-medium mb-2">Contacto</p>
-      <p class="text-sm text-white/80">Tel: {NEGOCIO.telefonoFijo}</p>
-      <p class="text-sm text-white/80">WhatsApp: {NEGOCIO.whatsappDisplay}</p>
+      <p class="font-heading font-semibold mb-3 text-accent">Contacto</p>
+      <p class="text-sm text-white/70">Tel: {NEGOCIO.telefonoFijo}</p>
+      <p class="text-sm text-white/70">WhatsApp: {NEGOCIO.whatsappDisplay}</p>
     </div>
     <div>
-      <p class="font-heading font-medium mb-2">Horario</p>
-      <ul class="text-sm text-white/80 space-y-1">
+      <p class="font-heading font-semibold mb-3 text-accent">Horario</p>
+      <ul class="text-sm text-white/70 space-y-1">
         {NEGOCIO.horario.map((h) => (
           <li>{h.dia}: {h.horas}</li>
         ))}
       </ul>
     </div>
   </div>
-  <div class="border-t border-white/10 text-center text-xs text-white/60 py-4">
+  <div class="border-t border-white/10 text-center text-xs text-white/50 py-4">
     © {anioActual} {NEGOCIO.nombre}. Todos los derechos reservados.
   </div>
 </footer>

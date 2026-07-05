@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Semillas e insumos</title>
+  <desc id="desc">Ilustracion de semillas y brotes agricolas</desc>
+  <rect width="640" height="360" fill="#ECFDF5"/>
+  <path d="M0 246c86-32 172-32 258 0s172 32 258 0c46-17 86-22 124-14v128H0z" fill="#BBF7D0"/>
+  <g fill="#A16207">
+    <ellipse cx="196" cy="184" rx="34" ry="22" transform="rotate(-32 196 184)"/>
+    <ellipse cx="272" cy="150" rx="34" ry="22" transform="rotate(18 272 150)"/>
+    <ellipse cx="350" cy="190" rx="34" ry="22" transform="rotate(-18 350 190)"/>
+    <ellipse cx="438" cy="154" rx="34" ry="22" transform="rotate(30 438 154)"/>
+  </g>
+  <path d="M320 252v-84" stroke="#14532D" stroke-width="8" stroke-linecap="round"/>
+  <path d="M320 196c-38-8-62-30-72-66 40 4 68 26 84 64z" fill="#22C55E"/>
+  <path d="M320 224c42-8 70-32 84-72-44 2-76 28-94 70z" fill="#15803D"/>
+  <text x="320" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#14532D">Semillas</text>
+</svg>

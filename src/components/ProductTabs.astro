@@ -8,7 +8,7 @@ interface Props {
 const { lineas } = Astro.props;
 ---
 <div>
-  <div role="tablist" class="flex gap-2 overflow-x-auto pb-2 mb-8" aria-label="Líneas de producto">
+  <div role="tablist" class="mb-10 flex gap-2 overflow-x-auto border-b border-borderlight pb-3" aria-label="Líneas de producto">
     {lineas.map((linea, i) => (
       <button
         type="button"
@@ -17,11 +17,17 @@ const { lineas } = Astro.props;
         aria-controls={`panel-${linea.id}`}
         aria-selected={i === 0 ? 'true' : 'false'}
         data-tab-button={linea.id}
-        class={`tab-button px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer transition-colors duration-200 ${
-          i === 0 ? 'bg-primary text-white' : 'bg-cream text-primary-dark hover:bg-borderlight'
+        tabindex={i === 0 ? '0' : '-1'}
+        class={`tab-button inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap cursor-pointer transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          i === 0
+            ? 'bg-ink text-white'
+            : 'bg-white text-ink/70 hover:bg-field hover:text-ink'
         }`}
-      >
+        >
         {linea.label}
+        <span class="opacity-60">
+          {linea.productos.length}
+        </span>
       </button>
     ))}
   </div>
@@ -37,7 +43,7 @@ const { lineas } = Astro.props;
     >
       {linea.productos.length > 0 ? (
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {linea.productos.map((producto) => <ProductCard {...producto} />)}
+          {linea.productos.map((producto) => <ProductCard {...producto} lineaLabel={linea.label} />)}
         </div>
       ) : (
         <p class="text-slate-600">Próximamente agregaremos productos a esta línea.</p>
@@ -49,26 +55,54 @@ const { lineas } = Astro.props;
 <script>
   const botones = document.querySelectorAll<HTMLButtonElement>('[data-tab-button]');
   const paneles = document.querySelectorAll<HTMLDivElement>('[data-tab-panel]');
+  const clasesBase = ['inline-flex', 'items-center', 'gap-2', 'rounded-lg', 'px-4', 'py-2', 'text-sm', 'font-bold', 'whitespace-nowrap', 'cursor-pointer', 'transition-[background-color,color,transform]', 'duration-150', 'active:scale-[0.97]'];
+  const clasesActivas = ['bg-ink', 'text-white'];
+  const clasesInactivas = ['bg-white', 'text-ink/70', 'hover:bg-field', 'hover:text-ink'];
+
+  function aplicarClasesTab(boton: HTMLButtonElement, activo: boolean) {
+    boton.className = [...clasesBase, ...(activo ? clasesActivas : clasesInactivas)].join(' ');
+  }
 
   function activarTab(idLinea: string) {
     botones.forEach((b) => {
       const activo = b.dataset.tabButton === idLinea;
       b.setAttribute('aria-selected', activo ? 'true' : 'false');
-      b.classList.toggle('bg-primary', activo);
-      b.classList.toggle('text-white', activo);
-      b.classList.toggle('bg-cream', !activo);
-      b.classList.toggle('text-primary-dark', !activo);
+      b.tabIndex = activo ? 0 : -1;
+      aplicarClasesTab(b, activo);
     });
 
     paneles.forEach((panel) => {
       panel.hidden = panel.dataset.tabPanel !== idLinea;
     });
+
+    if (history.replaceState) {
+      history.replaceState(null, '', `#${idLinea}`);
+    }
   }
 
-  botones.forEach((boton) => {
+  botones.forEach((boton, indice) => {
     boton.addEventListener('click', () => {
       const idLinea = boton.dataset.tabButton;
       if (idLinea) activarTab(idLinea);
+    });
+
+    boton.addEventListener('keydown', (event) => {
+      const teclas = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!teclas.includes(event.key)) return;
+
+      event.preventDefault();
+      let siguienteIndice = indice;
+      if (event.key === 'ArrowRight') siguienteIndice = (indice + 1) % botones.length;
+      if (event.key === 'ArrowLeft') siguienteIndice = (indice - 1 + botones.length) % botones.length;
+      if (event.key === 'Home') siguienteIndice = 0;
+      if (event.key === 'End') siguienteIndice = botones.length - 1;
+
+      const siguienteBoton = botones[siguienteIndice];
+      const idLinea = siguienteBoton.dataset.tabButton;
+      if (idLinea) {
+        activarTab(idLinea);
+        siguienteBoton.focus();
+      }
     });
   });
 
