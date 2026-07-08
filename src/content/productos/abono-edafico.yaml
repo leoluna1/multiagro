@@ -2,3 +2,10 @@ nombre: Abono Edáfico
 linea: fertilizantes
 imagen: /images/productos/fertilizantes.svg
 descripcion: Fertilizante de aplicación al suelo para nutrición de raíz.
+presentacion: 25 kg
+uso: Cultivo general
+estado: consultar
+beneficios:
+  - Aporte directo al suelo
+  - Apoya el desarrollo radicular
+orden: 2

@@ -2,3 +2,9 @@ nombre: Herbicida Selectivo
 linea: agroquimicos
 imagen: /images/productos/agroquimicos.svg
 descripcion: Control de malezas de hoja ancha sin afectar el cultivo.
+uso: Malezas de hoja ancha
+estado: consultar
+beneficios:
+  - Control selectivo de malezas
+  - Ayuda a proteger el rendimiento
+orden: 2

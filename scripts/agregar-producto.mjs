@@ -2,6 +2,14 @@ import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, extname, resolve } from 'node:path';
 
 const lineas = new Set(['agroquimicos', 'fertilizantes', 'salud-animal', 'semillas']);
+const extensionesPermitidas = new Set(['.avif', '.webp', '.png', '.jpg', '.jpeg', '.svg']);
+const limites = {
+  nombre: 80,
+  descripcion: 220,
+  marca: 80,
+  presentacion: 80,
+  uso: 120,
+};
 const args = Object.fromEntries(
   process.argv
     .slice(2)
@@ -25,8 +33,13 @@ function yamlString(value) {
   return `"${String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
 
+function validarLongitud(key) {
+  return !args[key] || String(args[key]).trim().length <= limites[key];
+}
+
 const required = ['nombre', 'linea', 'descripcion', 'imagen'];
 const missing = required.filter((key) => !args[key]);
+const camposMuyLargos = Object.keys(limites).filter((key) => !validarLongitud(key));
 
 if (args.help || args.h) {
   console.log(
@@ -43,7 +56,7 @@ if (args.help || args.h) {
   process.exit(0);
 }
 
-if (missing.length > 0 || !lineas.has(args.linea)) {
+if (missing.length > 0 || !lineas.has(args.linea) || camposMuyLargos.length > 0) {
   console.error(
     [
       'Uso:',
@@ -52,6 +65,7 @@ if (missing.length > 0 || !lineas.has(args.linea)) {
       'Lineas validas: agroquimicos, fertilizantes, salud-animal, semillas',
       missing.length > 0 ? `Faltan: ${missing.join(', ')}` : '',
       args.linea && !lineas.has(args.linea) ? `Linea invalida: ${args.linea}` : '',
+      camposMuyLargos.length > 0 ? `Campos demasiado largos: ${camposMuyLargos.join(', ')}` : '',
     ]
       .filter(Boolean)
       .join('\n'),
@@ -66,7 +80,17 @@ if (!existsSync(imageSource)) {
 }
 
 const slug = slugify(args.nombre);
+if (!slug) {
+  console.error('El nombre no genera un slug valido.');
+  process.exit(1);
+}
+
 const imageExtension = extname(imageSource).toLowerCase() || extname(basename(imageSource));
+if (!extensionesPermitidas.has(imageExtension)) {
+  console.error(`Extension de imagen no permitida: ${imageExtension}`);
+  process.exit(1);
+}
+
 const imageDir = resolve('public/images/productos/reales');
 const imageName = `${slug}${imageExtension}`;
 const imageTarget = resolve(imageDir, imageName);

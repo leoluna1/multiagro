@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { agruparPorLinea } from '../../src/lib/productos';
 
 describe('agruparPorLinea', () => {
-  it('agrupa productos por línea y los ordena alfabéticamente', () => {
+  it('agrupa productos por línea y los ordena por destacado, orden y nombre', () => {
     const productos = [
-      { nombre: 'Zeta Fungicida', linea: 'agroquimicos' as const, imagen: '/a.svg', descripcion: 'x' },
-      { nombre: 'Alfa Fungicida', linea: 'agroquimicos' as const, imagen: '/b.svg', descripcion: 'y' },
+      { nombre: 'Zeta Fungicida', linea: 'agroquimicos' as const, imagen: '/a.svg', descripcion: 'x', orden: 2 },
+      { nombre: 'Alfa Fungicida', linea: 'agroquimicos' as const, imagen: '/b.svg', descripcion: 'y', orden: 1 },
+      { nombre: 'Destacado', linea: 'agroquimicos' as const, imagen: '/d.svg', descripcion: 'w', destacado: true },
       { nombre: 'Fertilizante NPK', linea: 'fertilizantes' as const, imagen: '/c.svg', descripcion: 'z' },
     ];
 
@@ -13,6 +14,7 @@ describe('agruparPorLinea', () => {
     const agroquimicos = resultado.find((l) => l.id === 'agroquimicos')!;
 
     expect(agroquimicos.productos.map((p) => p.nombre)).toEqual([
+      'Destacado',
       'Alfa Fungicida',
       'Zeta Fungicida',
     ]);

@@ -6,9 +6,29 @@ interface Props {
   lineas: LineaConProductos[];
 }
 const { lineas } = Astro.props;
+const totalProductos = lineas.reduce((total, linea) => total + linea.productos.length, 0);
 ---
 <div>
-  <div role="tablist" class="mb-10 flex gap-2 overflow-x-auto border-b border-borderlight pb-3" aria-label="Líneas de producto">
+  <div class="mb-8 grid gap-4 rounded-lg border border-borderlight bg-white p-4 shadow-sm shadow-ink/5 md:grid-cols-[1fr_0.85fr] md:items-center">
+    <div>
+      <p class="text-sm font-bold text-clay">{totalProductos} productos cargados</p>
+      <p class="text-sm text-slate-600">
+        Filtra por nombre, marca, presentación o uso.
+      </p>
+    </div>
+    <label class="block">
+      <span class="sr-only">Buscar producto</span>
+      <input
+        type="search"
+        data-product-search
+        placeholder="Buscar producto..."
+        class="focus-ring w-full rounded-lg border border-borderlight bg-cream px-4 py-3 text-sm font-semibold text-ink placeholder:text-slate-400"
+        autocomplete="off"
+      />
+    </label>
+  </div>
+
+  <div role="tablist" class="mb-8 flex gap-2 overflow-x-auto rounded-lg border border-borderlight bg-white p-2 shadow-sm shadow-ink/5" aria-label="Líneas de producto">
     {lineas.map((linea, i) => (
       <button
         type="button"
@@ -18,14 +38,14 @@ const { lineas } = Astro.props;
         aria-selected={i === 0 ? 'true' : 'false'}
         data-tab-button={linea.id}
         tabindex={i === 0 ? '0' : '-1'}
-        class={`tab-button inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap cursor-pointer transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+        class={`tab-button focus-ring inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${
           i === 0
-            ? 'bg-ink text-white'
-            : 'bg-white text-ink/70 hover:bg-field hover:text-ink'
+            ? 'bg-ink text-white shadow-sm shadow-ink/10'
+            : 'text-ink/70 hover:bg-field hover:text-ink'
         }`}
         >
         {linea.label}
-        <span class="opacity-60">
+        <span class="rounded bg-white/15 px-1.5 text-xs opacity-70">
           {linea.productos.length}
         </span>
       </button>
@@ -42,9 +62,31 @@ const { lineas } = Astro.props;
       hidden={i !== 0}
     >
       {linea.productos.length > 0 ? (
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {linea.productos.map((producto) => <ProductCard {...producto} lineaLabel={linea.label} />)}
-        </div>
+        <>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {linea.productos.map((producto) => {
+              const textoBusqueda = [
+                producto.nombre,
+                producto.descripcion,
+                producto.marca,
+                producto.presentacion,
+                producto.uso,
+                ...(producto.beneficios ?? []),
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+              return (
+                <div class="h-full" data-product-card data-product-text={textoBusqueda}>
+                  <ProductCard {...producto} lineaLabel={linea.label} />
+                </div>
+              );
+            })}
+          </div>
+          <p class="mt-8 hidden rounded-lg border border-borderlight bg-white p-6 text-center text-sm font-semibold text-slate-600" data-empty-products>
+            No encontramos productos en esta línea con ese filtro.
+          </p>
+        </>
       ) : (
         <p class="text-slate-600">Próximamente agregaremos productos a esta línea.</p>
       )}
@@ -55,9 +97,11 @@ const { lineas } = Astro.props;
 <script>
   const botones = document.querySelectorAll<HTMLButtonElement>('[data-tab-button]');
   const paneles = document.querySelectorAll<HTMLDivElement>('[data-tab-panel]');
-  const clasesBase = ['inline-flex', 'items-center', 'gap-2', 'rounded-lg', 'px-4', 'py-2', 'text-sm', 'font-bold', 'whitespace-nowrap', 'cursor-pointer', 'transition-[background-color,color,transform]', 'duration-150', 'active:scale-[0.97]'];
-  const clasesActivas = ['bg-ink', 'text-white'];
-  const clasesInactivas = ['bg-white', 'text-ink/70', 'hover:bg-field', 'hover:text-ink'];
+  const buscador = document.querySelector<HTMLInputElement>('[data-product-search]');
+  const tarjetas = document.querySelectorAll<HTMLElement>('[data-product-card]');
+  const clasesBase = ['tab-button', 'focus-ring', 'inline-flex', 'items-center', 'gap-2', 'rounded-lg', 'px-4', 'py-2', 'text-sm', 'font-bold', 'whitespace-nowrap', 'transition-[background-color,color,transform]', 'duration-150', 'ease-[var(--ease-out)]', 'active:scale-[0.97]'];
+  const clasesActivas = ['bg-ink', 'text-white', 'shadow-sm', 'shadow-ink/10'];
+  const clasesInactivas = ['text-ink/70', 'hover:bg-field', 'hover:text-ink'];
 
   function aplicarClasesTab(boton: HTMLButtonElement, activo: boolean) {
     boton.className = [...clasesBase, ...(activo ? clasesActivas : clasesInactivas)].join(' ');
@@ -75,9 +119,29 @@ const { lineas } = Astro.props;
       panel.hidden = panel.dataset.tabPanel !== idLinea;
     });
 
+    aplicarBusqueda();
+
     if (history.replaceState) {
       history.replaceState(null, '', `#${idLinea}`);
     }
+  }
+
+  function aplicarBusqueda() {
+    const filtro = buscador?.value.trim().toLowerCase() ?? '';
+
+    tarjetas.forEach((tarjeta) => {
+      const coincide = !filtro || tarjeta.dataset.productText?.includes(filtro);
+      tarjeta.hidden = !coincide;
+    });
+
+    paneles.forEach((panel) => {
+      const tarjetasPanel = Array.from(panel.querySelectorAll<HTMLElement>('[data-product-card]'));
+      const mensajeVacio = panel.querySelector<HTMLElement>('[data-empty-products]');
+      if (!mensajeVacio || panel.hidden) return;
+
+      const hayVisibles = tarjetasPanel.some((tarjeta) => !tarjeta.hidden);
+      mensajeVacio.classList.toggle('hidden', hayVisibles);
+    });
   }
 
   botones.forEach((boton, indice) => {
@@ -110,4 +174,6 @@ const { lineas } = Astro.props;
   if (idLineaInicial && Array.from(botones).some((b) => b.dataset.tabButton === idLineaInicial)) {
     activarTab(idLineaInicial);
   }
+
+  buscador?.addEventListener('input', aplicarBusqueda);
 </script>

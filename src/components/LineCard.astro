@@ -14,10 +14,15 @@ const indices = {
 ---
 <a
   href={`/productos#${id}`}
-  class="group block h-full rounded-lg border border-borderlight bg-white p-6 transition-[border-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-ink/5 active:scale-[0.99]"
+  class="focus-ring interactive-card line-card block h-full rounded-lg border border-borderlight bg-white p-6 shadow-sm shadow-ink/5 transition-[border-color,box-shadow,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.99] md:p-7"
 >
-  <span class="mb-6 block text-xs font-bold tracking-widest text-clay">{indices[id]}</span>
-  <h3 class="font-heading font-semibold text-xl text-ink mb-3">{label}</h3>
+  <span class="line-index mb-6 flex h-9 w-9 items-center justify-center rounded-lg bg-field text-xs font-bold tracking-widest text-clay transition-[background-color,color] duration-200">
+    {indices[id]}
+  </span>
+  <h3 class="mb-3 font-heading text-xl font-semibold leading-tight text-ink">{label}</h3>
   <p class="text-sm leading-6 text-slate-600">{descripcion}</p>
-  <span class="mt-6 inline-flex text-sm font-bold text-primary group-hover:text-clay">Ver línea</span>
+  <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors duration-150">
+    Ver línea
+    <span aria-hidden="true" class="line-arrow transition-transform duration-150 ease-[var(--ease-out)]">→</span>
+  </span>
 </a>

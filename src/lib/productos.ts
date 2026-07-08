@@ -8,6 +8,9 @@ export interface ProductoData {
   marca?: string;
   presentacion?: string;
   uso?: string;
+  estado?: 'disponible' | 'consultar' | 'agotado';
+  beneficios?: string[];
+  orden?: number;
   destacado?: boolean;
 }
 
@@ -20,6 +23,12 @@ export function agruparPorLinea(productos: ProductoData[]): LineaConProductos[] 
     ...linea,
     productos: productos
       .filter((p) => p.linea === linea.id)
-      .sort((a, b) => a.nombre.localeCompare(b.nombre)),
+      .sort((a, b) => {
+        if (Boolean(a.destacado) !== Boolean(b.destacado)) return a.destacado ? -1 : 1;
+        const ordenA = a.orden ?? Number.MAX_SAFE_INTEGER;
+        const ordenB = b.orden ?? Number.MAX_SAFE_INTEGER;
+        if (ordenA !== ordenB) return ordenA - ordenB;
+        return a.nombre.localeCompare(b.nombre);
+      }),
   }));
 }

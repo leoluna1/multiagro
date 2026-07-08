@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileWhatsAppBar from '../components/MobileWhatsAppBar.astro';
+import { NEGOCIO } from '../data/negocio';
 
 interface Props {
   title: string;
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const pageTitle = `${title} | Agropecuaria Multiagro`;
+const pageTitle = `${title} | ${NEGOCIO.nombre}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 <!doctype html>
@@ -21,7 +22,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="theme-color" content="#15803D" />
+    <meta name="theme-color" content="#3B9C46" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

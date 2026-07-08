@@ -2,3 +2,9 @@ nombre: Semilla de Pasto
 linea: semillas
 imagen: /images/productos/semillas.svg
 descripcion: Semilla para renovación y establecimiento de potreros.
+uso: Potreros y pasturas
+estado: disponible
+beneficios:
+  - Renovación de potreros
+  - Establecimiento de pasturas
+orden: 2

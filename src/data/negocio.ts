@@ -1,12 +1,14 @@
 export const NEGOCIO = {
-  nombre: 'Agropecuaria Multiagro',
+  marca: 'MultiAgro',
+  descriptor: 'Distribuciones Agrícolas',
+  nombre: 'MultiAgro Distribuciones Agrícolas',
   ciudad: 'San Gabriel',
   provincia: 'Carchi',
   direccion: 'H5V9+25F, Esquina, San Gabriel, Carchi',
   telefonoFijo: '(06) 227-0146',
   whatsapp: '593996433530',
   whatsappDisplay: '099 643 3530',
-  whatsappMensaje: 'Hola, quisiera cotizar productos de Agropecuaria Multiagro.',
+  whatsappMensaje: 'Hola, quisiera cotizar productos de MultiAgro Distribuciones Agrícolas.',
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=H5V9%2B25F+San+Gabriel+Ecuador&output=embed',
   googleMapsLink:

@@ -1,5 +1,6 @@
 ---
 import WhatsAppButton from './WhatsAppButton.astro';
+import { NEGOCIO } from '../data/negocio';
 
 interface Props {
   nombre: string;
@@ -9,59 +10,104 @@ interface Props {
   marca?: string;
   presentacion?: string;
   uso?: string;
+  estado?: 'disponible' | 'consultar' | 'agotado';
+  beneficios?: string[];
   destacado?: boolean;
 }
-const { nombre, imagen, descripcion, lineaLabel, marca, presentacion, uso, destacado } = Astro.props;
-const message = `Hola, quisiera cotizar ${nombre} de la linea ${lineaLabel} en Agropecuaria Multiagro.`;
+const {
+  nombre,
+  imagen,
+  descripcion,
+  lineaLabel,
+  marca,
+  presentacion,
+  uso,
+  estado = 'consultar',
+  beneficios = [],
+  destacado,
+} = Astro.props;
+const message = `Hola, quisiera cotizar ${nombre} de la linea ${lineaLabel} en ${NEGOCIO.nombre}.`;
+
+const estadoConfig = {
+  disponible: {
+    label: 'Disponible',
+    class: 'bg-primary/10 text-primary-dark ring-primary/20',
+  },
+  consultar: {
+    label: 'Consultar stock',
+    class: 'bg-accent/15 text-ink ring-accent/30',
+  },
+  agotado: {
+    label: 'Agotado temporalmente',
+    class: 'bg-slate-100 text-slate-600 ring-slate-200',
+  },
+};
+const estadoActual = estadoConfig[estado];
+const detalles = [
+  marca ? ['Marca', marca] : null,
+  presentacion ? ['Presentación', presentacion] : null,
+  uso ? ['Uso', uso] : null,
+].filter(Boolean) as [string, string][];
 ---
-<article class="flex h-full flex-col overflow-hidden rounded-lg border border-borderlight bg-white shadow-sm shadow-ink/5">
-  <div class="relative bg-field">
+<article class="interactive-card product-card flex h-full flex-col overflow-hidden rounded-lg border border-borderlight bg-white shadow-sm shadow-ink/5 transition-[border-color,box-shadow,transform] duration-200 ease-[var(--ease-out)]">
+  <div class="relative overflow-hidden bg-gradient-to-br from-field to-white">
     {destacado && (
-      <span class="absolute left-3 top-3 rounded-md bg-accent px-3 py-1 text-xs font-bold text-ink">
+      <span class="absolute left-3 top-3 z-10 rounded-md bg-accent px-3 py-1 text-xs font-bold text-ink shadow-sm shadow-ink/10">
         Destacado
       </span>
     )}
+    <span class={`absolute right-3 top-3 z-10 rounded-md px-3 py-1 text-xs font-bold ring-1 ${estadoActual.class}`}>
+      {estadoActual.label}
+    </span>
     <img
       src={imagen}
       alt={nombre}
       width="640"
       height="360"
-      class="h-48 w-full object-contain p-4"
+      class="product-image h-52 w-full object-contain p-6 transition-transform duration-200 ease-[var(--ease-out)]"
       loading="lazy"
       decoding="async"
     />
   </div>
   <div class="flex flex-1 flex-col p-5">
-    <span class="mb-4 w-fit rounded-md bg-field px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
-      {lineaLabel}
-    </span>
-    <h3 class="font-heading font-semibold text-xl text-ink mb-2">{nombre}</h3>
+    <div class="mb-4 flex flex-wrap items-center gap-2">
+      <span class="w-fit rounded-md bg-field px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">
+        {lineaLabel}
+      </span>
+      {presentacion && (
+        <span class="w-fit rounded-md bg-white px-3 py-1 text-xs font-bold text-slate-600 ring-1 ring-borderlight">
+          {presentacion}
+        </span>
+      )}
+    </div>
+    <h3 class="mb-2 font-heading text-xl font-semibold leading-tight text-ink">{nombre}</h3>
     <p class="text-sm leading-6 text-slate-600">{descripcion}</p>
-    {(marca || presentacion || uso) && (
+
+    {beneficios.length > 0 && (
+      <ul class="mt-4 grid gap-2 text-sm text-slate-700">
+        {beneficios.slice(0, 4).map((beneficio) => (
+          <li class="flex gap-2">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"></span>
+            <span>{beneficio}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {detalles.length > 0 && (
       <dl class="mt-4 grid gap-2 border-t border-borderlight pt-4 text-sm">
-        {marca && (
+        {detalles.map(([label, value]) => (
           <div class="flex justify-between gap-4">
-            <dt class="font-semibold text-ink">Marca</dt>
-            <dd class="text-right text-slate-600">{marca}</dd>
+            <dt class="font-semibold text-ink">{label}</dt>
+            <dd class="text-right text-slate-600">{value}</dd>
           </div>
-        )}
-        {presentacion && (
-          <div class="flex justify-between gap-4">
-            <dt class="font-semibold text-ink">Presentación</dt>
-            <dd class="text-right text-slate-600">{presentacion}</dd>
-          </div>
-        )}
-        {uso && (
-          <div class="flex justify-between gap-4">
-            <dt class="font-semibold text-ink">Uso</dt>
-            <dd class="text-right text-slate-600">{uso}</dd>
-          </div>
-        )}
+        ))}
       </dl>
     )}
+
     <div class="mt-auto pt-5">
       <WhatsAppButton
-        label="Consultar"
+        label={estado === 'agotado' ? 'Consultar alternativa' : 'Consultar disponibilidad'}
         message={message}
         class="w-full px-4 py-2 text-sm hover:bg-ink hover:text-white"
       />

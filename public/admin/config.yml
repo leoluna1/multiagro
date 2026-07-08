@@ -32,7 +32,9 @@ collections:
     sortable_fields:
       - nombre
       - linea
+      - orden
       - destacado
+      - estado
     view_groups:
       - label: Línea
         field: linea
@@ -40,6 +42,10 @@ collections:
       - label: Nombre
         name: nombre
         widget: string
+        hint: Nombre comercial visible en la tarjeta.
+        pattern:
+          - "^.{2,80}$"
+          - Debe tener entre 2 y 80 caracteres.
       - label: Línea
         name: linea
         widget: select
@@ -56,24 +62,74 @@ collections:
         name: imagen
         widget: image
         choose_url: false
+        media_folder: /public/images/productos/reales
+        public_folder: /images/productos/reales
+        hint: Sube una imagen clara del envase o presentación. Formatos recomendados: webp, jpg o png.
       - label: Descripción corta
         name: descripcion
         widget: text
         hint: Texto breve para la tarjeta del catálogo.
+        pattern:
+          - "^.{10,220}$"
+          - Debe tener entre 10 y 220 caracteres.
       - label: Marca
         name: marca
         widget: string
         required: false
+        pattern:
+          - "^.{0,80}$"
+          - Máximo 80 caracteres.
       - label: Presentación
         name: presentacion
         widget: string
         required: false
         hint: "Ejemplo: 1 litro, 500 ml, 25 kg."
+        pattern:
+          - "^.{0,80}$"
+          - Máximo 80 caracteres.
       - label: Uso
         name: uso
         widget: string
         required: false
         hint: "Ejemplo: papa, pastos, ganado, cultivo general."
+        pattern:
+          - "^.{0,120}$"
+          - Máximo 120 caracteres.
+      - label: Estado de disponibilidad
+        name: estado
+        widget: select
+        required: false
+        default: consultar
+        hint: Controla la etiqueta visible en la tarjeta.
+        options:
+          - label: Disponible
+            value: disponible
+          - label: Consultar stock
+            value: consultar
+          - label: Agotado temporalmente
+            value: agotado
+      - label: Beneficios rápidos
+        name: beneficios
+        widget: list
+        required: false
+        summary: "{{fields.beneficio}}"
+        hint: Agrega hasta 4 puntos cortos que ayuden a vender el producto.
+        max: 4
+        field:
+          label: Beneficio
+          name: beneficio
+          widget: string
+          pattern:
+            - "^.{3,90}$"
+            - Debe tener entre 3 y 90 caracteres.
+      - label: Orden en catálogo
+        name: orden
+        widget: number
+        required: false
+        value_type: int
+        min: 1
+        max: 999
+        hint: Los números menores aparecen primero dentro de su línea. Si queda vacío, se ordena por nombre.
       - label: Destacado
         name: destacado
         widget: boolean

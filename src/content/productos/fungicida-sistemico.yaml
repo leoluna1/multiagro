@@ -2,3 +2,10 @@ nombre: Fungicida Sistémico
 linea: agroquimicos
 imagen: /images/productos/agroquimicos.svg
 descripcion: Control preventivo y curativo de enfermedades fungosas en cultivos.
+uso: Cultivos agrícolas
+estado: disponible
+beneficios:
+  - Acción preventiva y curativa
+  - Protección sistémica del cultivo
+orden: 1
+destacado: true

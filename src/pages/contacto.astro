@@ -5,21 +5,23 @@ import { NEGOCIO } from '../data/negocio';
 ---
 <BaseLayout
   title="Contacto"
-  description="Contacta a Agropecuaria Multiagro en San Gabriel, Carchi: dirección, teléfono, WhatsApp y horario."
+  description="Contacta a MultiAgro Distribuciones Agrícolas en San Gabriel, Carchi: dirección, teléfono, WhatsApp y horario."
 >
-  <section class="bg-ink py-14 text-white">
+  <section class="bg-ink py-16 text-white md:py-20">
     <div class="mx-auto max-w-6xl px-4">
       <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-accent">Contacto</p>
-      <h1 class="font-heading font-bold text-4xl text-white mb-3">Visítanos o escríbenos</h1>
-      <p class="max-w-2xl text-white/70">
+      <h1 class="mb-3 max-w-3xl font-heading text-4xl font-bold leading-tight text-white md:text-5xl">
+        Visítanos o escríbenos para consultar disponibilidad
+      </h1>
+      <p class="max-w-2xl leading-7 text-white/75">
         Estamos en San Gabriel para atender consultas, cotizaciones y disponibilidad de productos.
       </p>
     </div>
   </section>
-  <section class="max-w-6xl mx-auto px-4 py-14 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-    <div class="rounded-lg bg-white p-6 shadow-sm shadow-ink/5 md:p-8">
+  <section class="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:py-16 lg:grid-cols-[0.95fr_1.05fr]">
+    <div class="rounded-lg border border-borderlight bg-white p-6 shadow-sm shadow-ink/5 md:p-8">
 
-      <div class="space-y-6 mb-8">
+      <div class="mb-8 space-y-6">
         <div class="border-l-2 border-accent pl-4">
           <p class="font-heading font-semibold text-ink">Dirección</p>
           <p class="text-slate-700">{NEGOCIO.direccion}</p>
@@ -28,7 +30,7 @@ import { NEGOCIO } from '../data/negocio';
             href={NEGOCIO.googleMapsLink}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-clay text-sm font-bold underline cursor-pointer"
+            class="focus-ring rounded text-sm font-bold text-clay underline underline-offset-4"
           >
             Cómo llegar en Google Maps
           </a>
@@ -41,9 +43,9 @@ import { NEGOCIO } from '../data/negocio';
 
         <div class="border-l-2 border-accent pl-4">
           <p class="font-heading font-semibold text-ink">Horario de atención</p>
-          <ul class="text-slate-700 text-sm space-y-1 mt-1">
+          <ul class="mt-1 space-y-1 text-sm text-slate-700">
             {NEGOCIO.horario.map((h) => (
-              <li class="flex justify-between max-w-xs">
+              <li class="flex max-w-xs justify-between gap-5">
                 <span>{h.dia}</span>
                 <span>{h.horas}</span>
               </li>
@@ -55,11 +57,10 @@ import { NEGOCIO } from '../data/negocio';
       <WhatsAppButton label={`Escribir a ${NEGOCIO.whatsappDisplay}`} class="hover:bg-ink hover:text-white" />
     </div>
 
-    <div class="rounded-lg overflow-hidden border border-borderlight bg-white h-[280px] sm:h-[420px] lg:h-auto shadow-sm shadow-ink/5">
+    <div class="h-[280px] overflow-hidden rounded-lg border border-borderlight bg-white shadow-sm shadow-ink/5 sm:h-[420px] lg:h-auto">
       <iframe
         src={NEGOCIO.googleMapsEmbedUrl}
-        class="w-full h-full"
-        style="border:0;"
+        class="h-full w-full border-0"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         title={`Ubicación de ${NEGOCIO.nombre} en el mapa`}

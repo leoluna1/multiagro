@@ -1,0 +1,72 @@
+---
+import { NEGOCIO } from '../data/negocio';
+
+interface Props {
+  as?: 'div' | 'span' | 'p' | 'h1';
+  size?: 'sm' | 'md' | 'lg' | 'hero';
+  inverted?: boolean;
+  showDescriptor?: boolean;
+  class?: string;
+}
+
+const {
+  as: Tag = 'div',
+  size = 'md',
+  inverted = false,
+  showDescriptor = true,
+  class: className = '',
+} = Astro.props;
+
+const sizes = {
+  sm: {
+    wrap: 'gap-2',
+    icon: 'h-10 w-10',
+    word: 'text-2xl leading-none',
+    descriptor: 'text-[0.64rem] tracking-[0.18em]',
+  },
+  md: {
+    wrap: 'gap-3',
+    icon: 'h-11 w-11',
+    word: 'text-3xl leading-none',
+    descriptor: 'text-[0.72rem] tracking-[0.20em]',
+  },
+  lg: {
+    wrap: 'gap-3',
+    icon: 'h-14 w-14',
+    word: 'text-4xl leading-none',
+    descriptor: 'text-[0.82rem] tracking-[0.22em]',
+  },
+  hero: {
+    wrap: 'gap-4',
+    icon: 'h-16 w-16 sm:h-20 sm:w-20',
+    word: 'text-5xl leading-none sm:text-6xl md:text-7xl',
+    descriptor: 'text-sm tracking-[0.24em] sm:text-base',
+  },
+};
+
+const toneClass = inverted ? 'text-white/95' : 'text-brand-blue';
+const currentSize = sizes[size];
+const multiClass = inverted ? 'text-[#79C94B]' : 'text-brand-green';
+const agroClass = inverted ? 'text-[#37A7E8]' : 'text-brand-blue';
+const descriptorClass = inverted ? 'text-white' : 'text-brand-blue';
+---
+<Tag class={`brand-wordmark inline-flex items-center ${currentSize.wrap} ${className}`}>
+  <span class={`brand-emblem flex shrink-0 items-center justify-center rounded-lg bg-white shadow-sm shadow-ink/10 ring-1 ring-black/5 ${currentSize.icon}`}>
+    <svg viewBox="0 0 48 48" class="h-[76%] w-[76%]" aria-hidden="true">
+      <path d="M5 34 18.5 15.5 29.5 34H5Z" fill="#155AA8" />
+      <path d="M16 34 28.5 11 43 34H16Z" fill="#2FA84F" />
+      <path d="M25 34 32.2 21.2 40 34H25Z" fill="#155AA8" opacity="0.9" />
+      <path d="M8 36h34" stroke="#10241C" stroke-width="2.4" stroke-linecap="round" opacity="0.2" />
+    </svg>
+  </span>
+  <span class="min-w-0">
+    <span class={`block font-heading font-bold drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)] ${currentSize.word}`}>
+      <span class={multiClass}>Multi</span><span class={agroClass}>Agro</span>
+    </span>
+    {showDescriptor && (
+      <span class={`mt-1 block font-heading font-bold uppercase ${currentSize.descriptor} ${toneClass} ${descriptorClass}`}>
+        {NEGOCIO.descriptor}
+      </span>
+    )}
+  </span>
+</Tag>

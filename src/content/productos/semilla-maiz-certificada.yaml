@@ -2,3 +2,10 @@ nombre: Semilla de Maíz Certificada
 linea: semillas
 imagen: /images/productos/semillas.svg
 descripcion: Semilla certificada de alto rendimiento para siembra.
+uso: Siembra de maíz
+estado: consultar
+beneficios:
+  - Semilla certificada
+  - Alto potencial de rendimiento
+orden: 1
+destacado: true

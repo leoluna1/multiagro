@@ -2,3 +2,10 @@ nombre: Antiparasitario para Ganado
 linea: salud-animal
 imagen: /images/productos/salud-animal.svg
 descripcion: Control de parásitos internos y externos en ganado.
+uso: Ganado bovino
+estado: disponible
+beneficios:
+  - Control interno y externo
+  - Apoyo sanitario para el hato
+orden: 1
+destacado: true

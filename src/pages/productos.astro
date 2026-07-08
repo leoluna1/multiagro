@@ -10,18 +10,20 @@ const lineas = agruparPorLinea(productos);
 ---
 <BaseLayout
   title="Productos"
-  description="Catálogo de agroquímicos, fertilizantes, salud animal y semillas de Agropecuaria Multiagro."
+  description="Catálogo de agroquímicos, fertilizantes, salud animal y semillas de MultiAgro Distribuciones Agrícolas."
 >
-  <section class="bg-ink py-14 text-white">
+  <section class="bg-ink py-16 text-white md:py-20">
     <div class="mx-auto max-w-6xl px-4">
       <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-accent">Catálogo</p>
-      <h1 class="font-heading font-bold text-4xl text-white mb-3">Nuestros productos</h1>
-      <p class="max-w-2xl text-white/70">
+      <h1 class="mb-3 max-w-3xl font-heading text-4xl font-bold leading-tight text-white md:text-5xl">
+        Productos para cultivo, nutrición vegetal y salud animal
+      </h1>
+      <p class="max-w-2xl leading-7 text-white/75">
         Explora las líneas de producto y consulta disponibilidad directamente por WhatsApp.
       </p>
     </div>
   </section>
-  <section class="max-w-6xl mx-auto px-4 py-14">
+  <section class="mx-auto max-w-6xl px-4 py-14 md:py-16">
     <ProductTabs lineas={lineas} />
   </section>
 </BaseLayout>

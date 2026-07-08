@@ -11,6 +11,9 @@ El sitio incluye un panel en `/admin` para que el cliente cree y edite productos
 - Marca
 - Presentacion
 - Uso
+- Estado de disponibilidad
+- Beneficios rapidos
+- Orden de aparicion en el catalogo
 - Si aparece como destacado
 
 Los productos se guardan como YAML en `src/content/productos/` y las imagenes en
@@ -30,6 +33,16 @@ Pasos en Netlify:
 
 Cuando el cliente guarda un producto, Decap CMS crea un cambio en el repositorio.
 Netlify vuelve a compilar el sitio y el producto queda publicado.
+
+## Recomendaciones para cargar productos
+
+- Usa nombres cortos y claros, maximo 80 caracteres.
+- La descripcion debe explicar el producto en una frase breve.
+- Sube una foto clara del envase o una imagen representativa.
+- Usa `Estado de disponibilidad` para evitar prometer stock si debe confirmarse.
+- Agrega 2 o 3 beneficios rapidos; ayudan a que la tarjeta sea mas util.
+- Usa `Orden en catalogo` solo para priorizar productos importantes.
+- Marca `Destacado` en productos que conviene mostrar primero dentro de cada linea.
 
 ## Probar en local
 

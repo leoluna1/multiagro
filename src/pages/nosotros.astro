@@ -5,28 +5,30 @@ import { NEGOCIO } from '../data/negocio';
 ---
 <BaseLayout
   title="Nosotros"
-  description="Conoce a Agropecuaria Multiagro, distribuidor de insumos agropecuarios en San Gabriel, Carchi."
+  description="Conoce a MultiAgro Distribuciones Agrícolas, distribuidor de insumos agropecuarios en San Gabriel, Carchi."
 >
-  <section class="bg-ink py-14 text-white">
+  <section class="bg-ink py-16 text-white md:py-20">
     <div class="mx-auto max-w-6xl px-4">
       <p class="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-accent">Nosotros</p>
-      <h1 class="font-heading font-bold text-4xl text-white mb-3">Un almacén agropecuario local</h1>
-      <p class="max-w-2xl text-white/70">
+      <h1 class="mb-3 max-w-3xl font-heading text-4xl font-bold leading-tight text-white md:text-5xl">
+        Un almacén agropecuario local para productores del Carchi
+      </h1>
+      <p class="max-w-2xl leading-7 text-white/75">
         Atención cercana para productores, ganaderos y distribuidores de San Gabriel y Carchi.
       </p>
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 py-14">
+  <section class="mx-auto max-w-6xl px-4 py-14 md:py-16">
     <div class="grid gap-8 lg:grid-cols-[1fr_0.8fr]">
-      <div class="rounded-lg bg-white p-6 shadow-sm shadow-ink/5 md:p-8">
-        <p class="text-slate-700 mb-4 leading-7">
+      <div class="rounded-lg border border-borderlight bg-white p-6 shadow-sm shadow-ink/5 md:p-8">
+        <p class="mb-4 leading-7 text-slate-700">
           {NEGOCIO.nombre} es un almacén agropecuario ubicado en {NEGOCIO.ciudad}, provincia de{' '}
           {NEGOCIO.provincia}, dedicado a proveer a agricultores y ganaderos de la zona con productos
           confiables para el cuidado de sus cultivos y animales.
         </p>
 
-        <p class="text-slate-700 leading-7">
+        <p class="leading-7 text-slate-700">
           Atendemos tanto a productores individuales como a distribuidores, ofreciendo cuatro líneas
           de producto: agroquímicos, fertilizantes y nutrición vegetal, salud animal, y semillas e
           insumos agrícolas.
@@ -34,15 +36,15 @@ import { NEGOCIO } from '../data/negocio';
       </div>
 
       <div class="grid gap-4">
-        <div class="rounded-lg bg-field p-6">
-          <h2 class="font-heading font-semibold text-lg mb-2">Misión</h2>
+        <div class="rounded-lg border border-borderlight bg-field p-6">
+          <h2 class="mb-2 font-heading text-lg font-semibold">Misión</h2>
           <p class="text-sm leading-6 text-slate-700">
             Proveer insumos agropecuarios de calidad y asesoría cercana a los productores de San
             Gabriel y la región, contribuyendo a la productividad de sus cultivos y ganado.
           </p>
         </div>
-        <div class="rounded-lg bg-white p-6 shadow-sm shadow-ink/5">
-          <h2 class="font-heading font-semibold text-lg mb-2">Visión</h2>
+        <div class="rounded-lg border border-borderlight bg-white p-6 shadow-sm shadow-ink/5">
+          <h2 class="mb-2 font-heading text-lg font-semibold">Visión</h2>
           <p class="text-sm leading-6 text-slate-700">
             Ser el almacén agropecuario de referencia en la provincia del Carchi por la confianza y
             calidad de nuestra atención.

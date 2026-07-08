@@ -2,3 +2,11 @@ nombre: Fertilizante Foliar NPK
 linea: fertilizantes
 imagen: /images/productos/fertilizantes.svg
 descripcion: Nutrición balanceada de nitrógeno, fósforo y potasio para aplicación foliar.
+presentacion: 1 litro
+uso: Aplicación foliar
+estado: disponible
+beneficios:
+  - Nutrición NPK balanceada
+  - Rápida absorción por hojas
+orden: 1
+destacado: true
